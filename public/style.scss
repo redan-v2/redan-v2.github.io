@@ -389,9 +389,12 @@ main {
         margin-top: 0;
     }
 
-    #intro-img {
-        width: 100%;
-    }
+    // .intro-vid {
+    //     width: 100%;
+    //     height: 80%;
+    //     object-fit: cover;
+    // }
+
    }
 }
 
@@ -431,6 +434,198 @@ main {
 
 }
 
+// insight cards 
+
+.insight-title {
+    margin-top: 2rem;
+}
+
+.insights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: 100%;
+    margin-top: 1rem;
+
+    .insight-card {
+        overflow: hidden;
+        background-color: #F2F2F6;
+        border: 1px solid #d8d8d8;
+        border-radius: 6px;
+        padding: 1rem;
+
+        h1 {
+            font-size: 0.875rem;
+        }
+
+        p {
+            font-size: .75rem;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 6px;
+        }
+    }
+}
+
+//impact cards
+
+.impact-disclaimer {
+        margin-top: 1rem;
+        color:#717274;
+        text-align: center;
+}
+
+.impact-card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+
+}
+
+.impact-card {
+    background-color: #F2F2F6;
+    border: 1px solid #D8D8D8;
+    padding: 1rem;
+    border-radius: 0.375rem;
+
+    h1 {
+        font-size: 1.5rem;
+        //border: 1px solid red;
+        margin: 0 0 0.5rem 0;
+        font-weight: 700;
+    }
+
+    p {
+        font-size: 0.75rem;
+        //border: 1px solid red;
+        margin: 0;
+    }
+}
+
+//carousel
+
+.carousel {
+    margin-top: 1.5rem;
+
+    .carousel-viewport {
+        overflow: hidden;
+        //border: 1px solid #E5E9EB;
+        border-radius: 2px;
+        //background-color: #ECEFFD;
+    }
+
+    .carousel-track {
+        display: flex;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .carousel-slide {
+        flex: 0 0 100%;
+        margin: 0;
+        padding: 1rem;
+        aspect-ratio: 16 / 10;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain; // shows the whole image, never crops
+            cursor: zoom-in;
+            
+            
+        }
+    }
+
+    .carousel-controls {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+    }
+
+    .carousel-btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        border: 1px solid #caced3;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #FFF 0%, #F8F9FD 100%);
+        color: $black;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover:not(:disabled) {
+            background: $black;
+            border-color: $black;
+            color: white;
+        }
+
+        &:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+    }
+}
+
+//lightbox
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000; // above your intro splash (z-index: 1)
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    background: rgba(20, 20, 26, 0.92);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+
+    &.open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 2px;
+        //background: #fff;
+        cursor: default;
+    }
+
+    .lightbox-close {
+        position: absolute;
+        top: 1.25rem;
+        right: 1.25rem;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        border: 1px solid #caced3;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #FFF 0%, #F8F9FD 100%);
+        color: $black;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        
+
+        &:hover {
+            background: $primary;
+            border-color: $primary;
+            color: white;
+        }
+    }
+}
 //users and audiences
 
 .users-audience {
@@ -559,7 +754,22 @@ main {
 }
 
 //final prototype
+.vid-1-container {
+        height: auto;
+        width: 100%;
+        overflow: hidden;
+        margin: 2rem 0;
+        border: 1px solid #E5E9EB;
+        border-radius: 2px;
+    }
 
+    .vid-1 {
+        width: 100%;
+        object-fit: cover;
+        height: 100%;
+        display: block;
+
+    }
 .final-prototype {
     .vid-1-container {
         height: auto;
@@ -572,7 +782,7 @@ main {
 
     .vid-1 {
         width: 100%;
-        //object-fit: cover;
+        object-fit: cover;
         height: 100%;
         display: block;
 
@@ -585,12 +795,16 @@ main {
         margin: 2rem 0;
         border: 1px solid #E5E9EB;
         border-radius: 2px;
+        background-color: #F2F2F6;
+        display: flex;
+        justify-content: center;
+        padding: 1rem 0;
     }
 
     .vid-2 {
-        width: 100%;
-        object-fit: cover;
-        height: 100%;
+        width: 40%;
+        // object-fit: cover;
+        // height: 100%;
     }
 
     .home-screen {
@@ -602,7 +816,7 @@ main {
             height: auto;
             text-align: center;
             margin-top: 1.5rem;
-            background-color: #ECEFFD;
+            background-color: #F2F2F6;
             border: 1px solid #E5E9EB;
             border-radius: 2px;
             padding: 2rem;
@@ -628,7 +842,7 @@ main {
         border-radius: 2px;
         padding: 2rem;
         text-align: center;
-        background-color: #ECEFFD;
+        background-color: #F2F2F6;
         
         img {
             width: 100%;
@@ -903,39 +1117,8 @@ footer {
         margin: 0 0 1.5rem 0;
         padding: 0;
     }
-
-     .easternusa, .soundmesh {
-                cursor: none; /* hide the real cursor while hovering */
-
-            }
 }
 
- .cursor-label {
-    position: fixed;
-    top: 0;
-    left: 0;
-    transform: translate(-9999px, -9999px); /* start off-screen */
-    background: $primary;
-    color: #fafaff;
-    font-size: 0.9rem;
-    font-weight: 500;
-    padding: 6px 10px;
-    border-radius: 100px;
-    white-space: nowrap;
-    pointer-events: none; /* never block hover/click */
-    opacity: 0;
-    transition: opacity 0.15s ease;
-    z-index: 999;
-    letter-spacing: 0.04rem;
-  }
-
-  .easternusa:hover .cursor-label {
-    opacity: 1;
-  }
-
-  .soundmesh:hover .cursor-label {
-    opacity: 1;
-  }
 
 .graphixplore-link {
     text-decoration: none;
@@ -1022,6 +1205,69 @@ footer {
     }
 }
 
+//core features
+
+.core-feature-row1 {
+    display: flex;
+    gap: 8px;
+    margin-top: 1.5rem;
+
+    .feature-box {
+        background-color: #F2F2F6;
+        border: 1px solid #D8D8D8;
+        width: 1px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1.2rem;
+
+        img {
+            width: 12rem;
+        }
+
+        video {
+            width: 13.8rem;
+        }
+    }
+}
+
+.core-feature-row2 {
+    margin-top: 8px;
+    background-color: #F2F2F6;
+    border: 1px solid #D8D8D8;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1.2rem;
+
+        img {
+            width: 24rem;
+        }
+}
+
+
+//figma prototype
+
+.figma-prototype {
+    .proto-container {
+        width: 100%;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 2px;
+        overflow: hidden;
+
+        iframe {
+            display: block;
+            width: 100%;
+            height: 450px;
+            border: 0;
+        }
+    }
+
+    h3 {
+        margin-bottom: 2rem;
+    }
+}
 //media queries
 
 
@@ -1272,6 +1518,14 @@ footer {
                     width: 100%;
                     height: auto;
                 }
+
+                video {
+                    width: 80%;
+                    height: auto;
+                    display: block;
+                }
+
+
             }
         }
     }
@@ -1386,4 +1640,379 @@ footer {
         
     }
 }
+}
+
+//side navigation (shared by case studies that have .has-sidebar)
+
+.has-sidebar {
+
+    section {
+        scroll-margin-top: 2rem;
+    }
+
+    .cs-sidebar {
+        display: none;
+    }
+}
+
+@media (min-width: 1200px) {
+    .has-sidebar {
+
+        // the sidebar already has a back link
+        .intro .back-btn {
+            display: none;
+        }
+
+        .intro-content {
+            margin-top: 5rem;
+        }
+
+        .cs-sidebar {
+            display: block;
+            position: fixed;
+            top: 5rem;
+            // sits in the empty space to the left of the centered content column
+            left: unquote("max(1.5rem, calc((100vw - min(45rem, 51vw)) / 2 - 18rem))");
+            width: 11rem;
+            z-index: 2;
+
+            .back-btn {
+                margin-bottom: 1.75rem;
+
+                a {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.4rem;
+                    font-size: 1rem;
+                    text-decoration: none;
+                    color: $black;
+
+                    &:hover {
+                        color: $primary;
+
+                        path {
+                            fill: $primary;
+                        }
+                    }
+                }
+
+                svg {
+                    width: 1.125rem;
+                    height: 1.125rem;
+                }
+
+                path {
+                    fill: $black;
+                }
+            }
+
+            .cs-nav {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                border-left: 1px solid #D8D8D8;
+
+                a {
+                    display: block;
+                    margin-left: -1px;
+                    padding: 0.45rem 0 0.45rem 1rem;
+                    border-left: 1px solid transparent;
+                    font-size: 0.875rem;
+                    font-weight: 500;
+                    color: $sub-grey;
+                    text-decoration: none;
+                    letter-spacing: .045em;
+                    transition: all 0.2s ease;
+
+                    &:hover {
+                        color: $black;
+                    }
+
+                    &.active {
+                        color: #1A1A1A;
+                        border-left-color: #1A1A1A;
+                    }
+                }
+            }
+        }
+    }
+}
+
+//click-to-enlarge images (lightbox)
+
+.zoomable {
+    cursor: zoom-in;
+}
+
+//votesource case study
+
+$vs-teal: #2A99B1;
+
+.votesource {
+
+    // problem list
+    .problem .barriers {
+        margin: 0.5rem 0 0 0;
+        padding-left: 1.25rem;
+        color: #555555;
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: .045em;
+    }
+
+    // final product steps
+    .step {
+        margin-top: 2.5rem;
+
+        &:first-of-type {
+            margin-top: 2rem;
+        }
+
+        .step-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+
+            h3 {
+                margin: 0;
+                font-size: 1.0625rem;
+            }
+        }
+
+        .step-num {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background: $vs-teal;
+            color: #FFF;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            letter-spacing: 0;
+        }
+    }
+
+    // full website button
+    .full-website {
+        h3 {
+            margin-bottom: 1.25rem;
+        }
+    }
+
+    .CTA.CTA-dark {
+        display: flex;
+        width: 100%;
+        gap: 0.6rem;
+        padding: 0.9rem 1.25rem;
+        border-radius: 0.25rem;
+        background: #1A1A1A;
+        border-color: #1A1A1A;
+        color: #FFF;
+
+        &:hover {
+            background: $primary;
+            border-color: $primary;
+
+            path {
+                fill: none; // keeps the arrow from filling in (.CTA:hover path sets fill: white)
+            }
+        }
+    }
+}
+
+@media (max-width: 653px) {
+    .votesource {
+        .vid-1-container {
+            margin: 1.5rem 0;
+        }
+
+        .step {
+            margin-top: 2rem;
+
+            .step-title h3 {
+                font-size: 1rem;
+            }
+
+            .step-num {
+                width: 1.75rem;
+                height: 1.75rem;
+                font-size: 0.875rem;
+            }
+        }
+    }
+}
+
+//graphixplore responsive fixes
+
+.core-feature-row1 .feature-box {
+    img, video {
+        max-width: 100%;
+    }
+}
+
+.core-feature-row2 img {
+    max-width: 100%;
+}
+
+@media (max-width: 1012px) {
+    .final-prototype {
+        // fixed 33rem height left big empty space once the video shrinks
+        .vid-2-container {
+            height: auto;
+        }
+
+        .home-screen .home-right video {
+            max-width: 22rem; // phone-shaped video was stretching to 80% of the screen
+            margin: 0 auto;
+        }
+    }
+}
+
+@media (max-width: 653px) {
+    .problem .question-box {
+        padding: 1rem;
+        gap: 0.75rem;
+
+        .statement {
+            width: auto;
+            flex: 1;
+        }
+    }
+
+    .impact-card-container,
+    .insights {
+        grid-template-columns: 1fr;
+    }
+
+    .core-feature-row1 {
+        flex-direction: column;
+
+        .feature-box {
+            width: 100%;
+            flex: none;
+        }
+    }
+
+    .carousel .carousel-slide {
+        padding: 0.5rem;
+    }
+
+    .final-prototype {
+        .vid-2-container {
+            padding: 1rem 0;
+
+            .vid-2 {
+                width: 65%;
+            }
+        }
+
+        .home-screen .home-right {
+            padding: 1rem;
+        }
+    }
+
+    .portfolio-space .portfolio-space-img {
+        padding: 1rem;
+    }
+
+    .figma-prototype .proto-container iframe {
+        height: 32rem;
+    }
+}
+
+//eastern usa case study
+
+.eastern-usa {
+
+    .overview-extra {
+        margin-top: 0.75rem;
+    }
+
+    // image galleries
+    .brand-gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 2rem;
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #E5E9EB; // same grey outline as the other case studies
+            border-radius: 0;
+        }
+
+        &.sketches img {
+            background: #FFF;
+        }
+    }
+
+    .vid-1-container {
+        border-radius: 0;
+    }
+
+    .gallery-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+
+        &.single {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    // color palette cards
+    .color-swatches {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .swatch {
+        background: #212121;
+        padding: 0.6rem;
+        border: 1px solid #E5E9EB;
+        border-radius: 0;
+
+        .swatch-color {
+            aspect-ratio: 16 / 9;
+            margin-bottom: 0.6rem;
+
+            &.outlined {
+                border: 3px solid #FCFBE6;
+            }
+        }
+
+        p {
+            color: #FFF;
+            font-size: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .swatch-name {
+            font-weight: 600;
+        }
+
+        .swatch-hex {
+            color: #CFCFCF;
+        }
+    }
+}
+
+@media (max-width: 653px) {
+    .eastern-usa {
+        .color-swatches {
+            grid-template-columns: 1fr;
+        }
+
+        .swatch .swatch-color {
+            aspect-ratio: 3 / 1;
+        }
+    }
 }
